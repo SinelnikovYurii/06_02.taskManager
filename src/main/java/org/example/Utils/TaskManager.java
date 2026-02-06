@@ -13,6 +13,27 @@ public class TaskManager {
     private String TaskManagerName;
     private List<MainTask> tasks = new ArrayList<>();
 
+    public void printTaskTree(){
+        for (int i = 0; i < tasks.size(); i++) {
+            MainTask mainTask = tasks.get(i);
+            boolean isLastMain = (i == tasks.size() - 1);
+
+            System.out.println((isLastMain ? "└── " : "├── ") + mainTask.getTitle() + "(" + mainTask.getState() + ")");
+
+            List<SubTask> subTasks = mainTask.getSubTasks();
+            for (int j = 0; j < subTasks.size(); j++) {
+                SubTask subTask = subTasks.get(j);
+                boolean isLastSub = (j == subTasks.size() - 1);
+
+                String prefix = isLastMain ? "    " : "│   ";
+                String branch = isLastSub ? "└── " : "├── ";
+                System.out.println(prefix + branch + subTask.getTitle() + "(" + subTask.getState() + ")");
+            }
+        }
+    }
+
+
+
     public boolean changeMainTaskState(String name, State newState ){
         try{
             for(MainTask task : tasks){

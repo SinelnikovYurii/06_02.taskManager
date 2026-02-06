@@ -8,6 +8,9 @@ import org.example.entity.MainTask;
 import org.example.entity.SubTask;
 import org.example.entity.Task;
 
+import java.util.Collection;
+import java.util.Collections;
+
 public class Main {
     public static void main(String[] args) {
 
@@ -16,9 +19,10 @@ public class Main {
         System.out.println(taskManager);
 
         System.out.println();
-        taskManager.addTask(new MainTask("Task 1", "Description 1", Urgency.quickly, 10.0, 5, State.not_start));
         taskManager.addTask(new MainTask("Task 2", "Description 2", Urgency.late_time, 30.0, 2, State.in_progress));
+        taskManager.addTask(new MainTask("Task 1", "Description 1", Urgency.quickly, 10.0, 5, State.not_start));
         taskManager.addTask(new MainTask("Task 3", "Description 3", Urgency.middle_time, 60.0, 1, State.in_progress));
+
         System.out.println(taskManager);
         System.out.println();
 
@@ -40,6 +44,14 @@ public class Main {
         System.out.println(taskManager);
 
 
+
+        System.out.println();
+        System.out.println();
+        taskManager.printTaskTree();
+
+        System.out.println();
+        Collections.sort(taskManager.getTasks());
+        taskManager.printTaskTree();
 
 
 

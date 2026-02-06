@@ -7,7 +7,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
-public abstract class Task {
+public abstract class Task implements Comparable<Task> {
 
     private String title;
     private String description;
@@ -15,6 +15,29 @@ public abstract class Task {
     private Double time;
     private Integer priority;
     private State state;
+
+
+    @Override
+    public int compareTo(Task task2) {
+        if (task2 == null) {
+            throw new NullPointerException("null Task");
+        }
+        int stateComparison = this.state.compareTo(task2.state);
+        if (stateComparison != 0) {
+            return stateComparison *-1;
+        }
+        int urgencyComparison = this.urgency.compareTo(task2.urgency);
+        if (urgencyComparison != 0) {
+            return urgencyComparison;
+        }
+        int priorityComparison = Integer.compare(task2.priority, this.priority);
+        if (priorityComparison != 0) {
+            return priorityComparison;
+        }
+
+        return this.title.compareTo(task2.title);
+
+    }
 
     @Override
     public String toString() {
@@ -27,6 +50,8 @@ public abstract class Task {
                 ", state=" + state +
                 '}';
     }
+
+
 
     public Task(String title, String description, Urgency urgency, Double time, Integer priority, State state) {
         this.title = title;
@@ -47,7 +72,7 @@ public abstract class Task {
 
     @Override
     public int hashCode() {
-        return Objects.hash(title, description, urgency, time, priority);
+        return Objects.hash(title, description, urgency, time, priority, state);
     }
 
     public State getState() {
